@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 const CACHE_NAME = 'among-sus-v1';
 const urlsToCache = [
   '/',
@@ -6,7 +8,7 @@ const urlsToCache = [
   '/logo.svg'
 ];
 
-self.addEventListener('install', (event: ServiceWorkerGlobalScope) => {
+self.addEventListener('install', (event: ExtendableEvent) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
@@ -15,7 +17,7 @@ self.addEventListener('install', (event: ServiceWorkerGlobalScope) => {
   );
 });
 
-self.addEventListener('fetch', (event: ServiceWorkerGlobalScope) => {
+self.addEventListener('fetch', (event: FetchEvent) => {
   event.respondWith(
     caches.match(event.request)
       .then(response => {
@@ -27,7 +29,7 @@ self.addEventListener('fetch', (event: ServiceWorkerGlobalScope) => {
   );
 });
 
-self.addEventListener('activate', (event: ServiceWorkerGlobalScope) => {
+self.addEventListener('activate', (event: ExtendableEvent) => {
   event.waitUntil(
     caches.keys().then(cacheNames => {
       return Promise.all(
